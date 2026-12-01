@@ -96,39 +96,12 @@
   .card h3{font-size:1.45rem;margin:24px 0 12px}
   .card p{color:var(--muted);font-size:.9rem}
 
-  /* portfólio */
-  .port-top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
-  .filtros{display:flex;gap:8px;flex-wrap:wrap}
-  .filtros button{background:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font:500 .75rem var(--sans);color:var(--muted);cursor:pointer;transition:all .2s}
-  .filtros button:hover{border-color:var(--rose-deep);color:var(--rose-deep)}
-  .filtros button.on{background:var(--rose-deep);border-color:var(--rose-deep);color:#fff}
-  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:36px}
-  .item{position:relative;aspect-ratio:9/14;border-radius:6px;overflow:hidden;cursor:pointer;color:#fff;border:0;text-align:left;font:inherit;
-    background:linear-gradient(160deg,var(--cocoa),var(--ink))}
-  .item img,.item video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
-  .item:hover img,.item:hover video{transform:scale(1.05)}
-  .item img.yt{transform:scale(1.34)} .item:hover img.yt{transform:scale(1.4)} /* corta as faixas pretas da miniatura 4:3 do YouTube */
-  .item::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,14,13,.8),transparent 55%)}
-  .item .cat{position:absolute;left:14px;bottom:14px;right:14px;z-index:2;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
-  .item .cat small{display:block;font-family:var(--serif);font-size:1rem;letter-spacing:0;text-transform:none;font-weight:400;margin-top:4px}
-  .item .play{position:absolute;top:50%;left:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;z-index:2;
-    background:rgba(255,255,255,.18);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.5);display:grid;place-items:center;transition:transform .3s}
-  .item:hover .play{transform:scale(1.1)}
-  .item .play svg{width:18px;height:18px;fill:#fff;margin-left:3px}
-  .item.breve{cursor:default}
-  .item.breve .play{opacity:.5}
-  .item.breve::before{content:"em breve";position:absolute;top:14px;right:14px;z-index:2;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;
-    border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:4px 10px}
-  .item .deco{position:absolute;inset:0;opacity:.18;background:repeating-linear-gradient(135deg,transparent 0 22px,rgba(216,167,161,.5) 22px 23px)}
-  .port-cta{text-align:center;margin-top:44px}
-
   /* depoimentos */
-  .depo{background:var(--paper-2)}
+  .depo{background:var(--paper)}
   .depo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
-  .depo blockquote{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:34px 30px 30px;position:relative;display:flex;flex-direction:column}
+  .depo blockquote{background:var(--paper-2);border:1px solid var(--line);border-radius:6px;padding:34px 30px 30px;position:relative;display:flex;flex-direction:column}
   .depo blockquote::before{content:"\201C";font-family:var(--serif);font-size:4rem;line-height:.6;color:var(--rose);display:block;height:30px}
   .depo blockquote p{font-size:.92rem;color:#4a3f3d;font-style:italic;flex:1}
-  .depo cite{display:block;margin-top:22px;font-style:normal;font-size:.75rem;letter-spacing:.06em;color:var(--rose-deep)}
 
   /* vamos conversar */
   .conversar{position:relative;color:#fff;padding:0;overflow:hidden;background:var(--cocoa)}
@@ -172,13 +145,6 @@
   .zap:hover{transform:scale(1.08)}
   .zap svg{width:28px;height:28px;fill:#fff}
 
-  /* modal de vídeo */
-  .modal{position:fixed;inset:0;z-index:100;background:rgba(15,11,10,.92);display:none;align-items:center;justify-content:center;padding:20px}
-  .modal.aberto{display:flex}
-  .modal .tela{width:min(420px,100%);aspect-ratio:9/16;max-height:86vh;background:#000;border-radius:8px;overflow:hidden}
-  .modal .tela.largo{width:min(960px,100%);aspect-ratio:16/9}
-  .modal iframe,.modal video{width:100%;height:100%;border:0}
-  .modal .fechar{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;font-size:1.4rem;cursor:pointer}
 
   /* animação de entrada */
   .rev{opacity:0;transform:translateY(24px);transition:opacity .8s ease, transform .8s ease}
@@ -236,7 +202,6 @@
       <li><a href="#inicio" class="ativo">Início</a></li>
       <li><a href="#sobre">Sobre</a></li>
       <li><a href="#servicos">Serviços</a></li>
-      <li><a href="#portfolio">Portfólio</a></li>
       <li><a href="#depoimentos">Depoimentos</a></li>
       <li><a href="#contato">Contato</a></li>
       <li><a href="#" class="btn js-orcamento">Orçamento</a></li>
@@ -301,23 +266,6 @@
     </div>
   </section>
 
-  <!-- PORTFÓLIO -->
-  <section id="portfolio">
-    <div class="wrap">
-      <div class="port-top">
-        <div class="rev">
-          <h2>Meu portfólio</h2>
-          <p class="lead">Alguns dos trabalhos que já fazem parte dessa história.</p>
-        </div>
-        <div class="filtros rev" role="tablist" aria-label="Filtrar portfólio"></div>
-      </div>
-      <div class="grade" id="grade"></div>
-      <div class="port-cta rev">
-        <a href="https://www.instagram.com/eduardaa.storymaker/" target="_blank" rel="noopener" class="btn btn-ghost">Ver mais no Instagram <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div>
-    </div>
-  </section>
-
   <!-- DEPOIMENTOS -->
   <section class="depo" id="depoimentos">
     <div class="wrap">
@@ -326,15 +274,12 @@
       <div class="depo-grid">
         <blockquote class="rev">
           <p>Duda, você é muito criativa, comunicativa e muito dedicada! Desde o primeiro contato, demonstrou atenção às nossas ideias e trouxe sugestões que fizeram a diferença no resultado. Uma experiência excelente do início ao fim!</p>
-          <cite>— Cliente</cite>
         </blockquote>
         <blockquote class="rev">
           <p>Mariaaaa, seu trabalho ficou incrível! A qualidade dos vídeos, a criatividade e o cuidado com cada detalhe fizeram toda a diferença. Conseguiu transmitir exatamente a essência do que queríamos.</p>
-          <cite>— Cliente de vídeo</cite>
         </blockquote>
         <blockquote class="rev">
           <p>Maria Eduarda, passando pra te agradecer por todo o carinho com o nosso casamento! ❤️ Ficou tudo lindo demais! Você conseguiu registrar cada detalhe e cada momento de um jeito tão especial. Foi muito bom poder acompanhar tudo pelos stories e ter esses registros pra rever depois. Você fez parte desse dia de uma forma muito especial.</p>
-          <cite>— Noivos, casamento</cite>
         </blockquote>
       </div>
     </div>
@@ -403,23 +348,10 @@
   <svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8 0 1.6 1.2 3.2 1.4 3.4.2.2 2.3 3.6 5.7 5 2.1.9 3 .9 4 .8.7-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
 </a>
 
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Vídeo do portfólio">
-  <button class="fechar" aria-label="Fechar">×</button>
-  <div class="tela" id="tela"></div>
-</div>
-
 <script>
   // ===== CONFIGURAÇÃO =====
   const WHATSAPP = "5531994041797";
   const MSG_ORCAMENTO = "Oi, Duda! Vi seu site e gostaria de solicitar um orçamento.";
-
-  // PORTFÓLIO — os vídeos vêm de uma planilha Google da Duda, publicada na web como CSV
-  // (Arquivo → Compartilhar → Publicar na web → CSV). Colunas: Categoria | Título | Link | Capa (opcional).
-  // Link: YouTube (vídeo/shorts), Instagram (reel/post) ou .mp4. Capa: link de imagem ou do Google Drive (arquivo público).
-  // Enquanto PLANILHA_CSV estiver vazio (ou a planilha não carregar/estiver vazia), aparecem cards "em breve".
-  const PLANILHA_CSV = "";
-  const CATEGORIAS = ["Eventos", "Empresas", "Redes Sociais", "Casamentos", "Publicidade"];
-  let PORTFOLIO = [];
 
   // ===== WhatsApp =====
   const linkZap = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(MSG_ORCAMENTO);
@@ -444,98 +376,7 @@
   }), { rootMargin: "-45% 0px -50% 0px" });
   secoes.forEach(s => s && ioAtivo.observe(s));
 
-  // ===== portfólio =====
-  const grade = document.getElementById("grade"), filtros = document.querySelector(".filtros");
-  const playSvg = '<span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>';
-  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-
-  function render(cat) {
-    const itens = PORTFOLIO.length ? PORTFOLIO.filter(i => cat === "Todos" || i.cat === cat)
-                                   : CATEGORIAS.filter(c => cat === "Todos" || c === cat).map(c => ({ cat: c, breve: true }));
-    grade.innerHTML = itens.map((it, n) => {
-      const capa = it.capa ? `<img src="${esc(it.capa)}" alt="" loading="lazy">`
-                 : it.tipo === "video" ? `<video src="${esc(it.src)}#t=0.5" muted playsinline preload="metadata"></video>`
-                 : it.tipo === "youtube" ? `<img class="yt" src="https://i.ytimg.com/vi/${esc(it.id)}/hqdefault.jpg" alt="" loading="lazy">`
-                 : '<span class="deco"></span>';
-      return `<button class="item${it.breve ? " breve" : ""}" data-i="${PORTFOLIO.indexOf(it)}" ${it.breve ? 'tabindex="-1" aria-disabled="true"' : ""}>
-        ${capa}${playSvg}<span class="cat">${esc(it.cat)}${it.titulo ? `<small>${esc(it.titulo)}</small>` : ""}</span></button>`;
-    }).join("");
-  }
-  function montarFiltros() {
-    const cats = ["Todos", ...CATEGORIAS.filter(c => !PORTFOLIO.length || PORTFOLIO.some(i => i.cat === c))];
-    filtros.innerHTML = cats.map((c, i) => `<button role="tab" aria-selected="${i === 0}" class="${i === 0 ? "on" : ""}">${esc(c)}</button>`).join("");
-    render("Todos");
-  }
-  filtros.addEventListener("click", e => {
-    const b = e.target.closest("button"); if (!b) return;
-    filtros.querySelectorAll("button").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-selected", x === b); });
-    render(b.textContent);
-  });
-  montarFiltros();
-
-  // --- leitura da planilha ---
-  function lerCSV(txt) { // CSV com aspas, vírgulas e quebras de linha dentro de campos
-    const linhas = []; let lin = [], campo = "", aspas = false;
-    for (let i = 0; i < txt.length; i++) {
-      const c = txt[i];
-      if (aspas) { if (c === '"') { if (txt[i + 1] === '"') { campo += '"'; i++; } else aspas = false; } else campo += c; }
-      else if (c === '"') aspas = true;
-      else if (c === ",") { lin.push(campo); campo = ""; }
-      else if (c === "\n" || c === "\r") { if (c === "\r" && txt[i + 1] === "\n") i++; lin.push(campo); linhas.push(lin); lin = []; campo = ""; }
-      else campo += c;
-    }
-    if (campo || lin.length) { lin.push(campo); linhas.push(lin); }
-    return linhas;
-  }
-  const semAcento = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
-  function urlSegura(s) { try { const u = new URL(s.trim()); return /^https?:$/.test(u.protocol) ? u : null; } catch { return null; } }
-  function capaUrl(s) {
-    const u = urlSegura(s || ""); if (!u) return "";
-    const drive = u.hostname.endsWith("drive.google.com") && (u.pathname.match(/\/d\/([\w-]+)/) || [])[1] || u.searchParams.get("id");
-    return u.hostname.endsWith("drive.google.com") && drive ? `https://drive.google.com/thumbnail?id=${drive}&sz=w800` : u.href;
-  }
-  function itemDaLinha([cat = "", titulo = "", link = "", capa = ""]) {
-    const u = urlSegura(link); if (!u || !cat.trim()) return null;
-    const conhecida = CATEGORIAS.find(c => semAcento(c) === semAcento(cat));
-    const it = { cat: conhecida || cat.trim(), titulo: titulo.trim(), capa: capaUrl(capa) };
-    const h = u.hostname.replace(/^www\.|^m\./, "");
-    if (h === "youtu.be" || h.endsWith("youtube.com")) {
-      const id = h === "youtu.be" ? u.pathname.slice(1) : u.searchParams.get("v") || (u.pathname.match(/\/(?:shorts|embed|live)\/([\w-]+)/) || [])[1];
-      if (!id) return null;
-      return { ...it, tipo: "youtube", id: id.split("/")[0], vertical: u.pathname.includes("/shorts/") };
-    }
-    if (h.endsWith("instagram.com")) return { ...it, tipo: "instagram", url: u.href };
-    if (/\.(mp4|webm|mov)$/i.test(u.pathname)) return { ...it, tipo: "video", src: u.href };
-    return { ...it, tipo: "instagram", url: u.href }; // outro link qualquer: abre em nova aba
-  }
-  if (PLANILHA_CSV) fetch(PLANILHA_CSV, { cache: "no-store" })
-    .then(r => r.ok ? r.text() : Promise.reject(r.status))
-    .then(txt => {
-      const linhas = lerCSV(txt).filter(l => l.some(c => c.trim()));
-      if (linhas.length && /categoria/i.test(semAcento(linhas[0][0] || ""))) linhas.shift(); // cabeçalho
-      const itens = linhas.map(itemDaLinha).filter(Boolean);
-      if (!itens.length) return;
-      itens.forEach(i => { if (!CATEGORIAS.includes(i.cat)) CATEGORIAS.push(i.cat); });
-      PORTFOLIO = itens;
-      montarFiltros();
-    })
-    .catch(e => console.warn("Portfólio: não consegui ler a planilha", e));
-
-  // modal de vídeo
-  const modal = document.getElementById("modal"), tela = document.getElementById("tela");
-  grade.addEventListener("click", e => {
-    const b = e.target.closest(".item"); if (!b || b.classList.contains("breve")) return;
-    const it = PORTFOLIO[+b.dataset.i]; if (!it) return;
-    if (it.tipo === "instagram") { open(it.url, "_blank", "noopener"); return; }
-    tela.classList.toggle("largo", it.tipo === "youtube" && !it.vertical);
-    tela.innerHTML = it.tipo === "youtube"
-      ? `<iframe src="https://www.youtube-nocookie.com/embed/${esc(it.id)}?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`
-      : `<video src="${esc(it.src)}" controls autoplay playsinline></video>`;
-    modal.classList.add("aberto");
-  });
-  const fecharModal = () => { modal.classList.remove("aberto"); tela.innerHTML = ""; };
-  modal.addEventListener("click", e => { if (e.target === modal || e.target.classList.contains("fechar")) fecharModal(); });
-  addEventListener("keydown", e => { if (e.key === "Escape") { fecharModal(); fecharMenu(); } });
+  addEventListener("keydown", e => { if (e.key === "Escape") fecharMenu(); });
 
   // ===== animação de entrada =====
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("vis"); io.unobserve(e.target); } }), { threshold: .12 });
