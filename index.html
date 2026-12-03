@@ -3,6 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '4518843044999142');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt=""
+src="https://www.facebook.com/tr?id=4518843044999142&ev=PageView&noscript=1"></noscript>
+<!-- End Meta Pixel Code -->
 <title>Maria Eduarda — Videomaker • Storymaker • Comunicadora</title>
 <meta name="description" content="Maria Eduarda: produção de vídeos, cobertura de casamentos e eventos em Stories e apresentação de eventos. Solicite um orçamento.">
 <meta property="og:title" content="Maria Eduarda — Videomaker • Storymaker • Comunicadora">
@@ -355,7 +371,8 @@
 
   // ===== WhatsApp =====
   const linkZap = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(MSG_ORCAMENTO);
-  document.querySelectorAll(".js-orcamento").forEach(a => { a.href = linkZap; a.target = "_blank"; a.rel = "noopener"; });
+  document.querySelectorAll(".js-orcamento").forEach(a => { a.href = linkZap; a.target = "_blank"; a.rel = "noopener";
+    a.addEventListener("click", () => { if (window.fbq) fbq("track", "Contact"); }); });
 
   // ===== cabeçalho / menu =====
   const header = document.getElementById("topo"), menu = document.getElementById("menu"), burger = document.querySelector(".burger");
