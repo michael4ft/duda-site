@@ -139,11 +139,23 @@ src="https://www.facebook.com/tr?id=4518843044999142&ev=PageView&noscript=1"></n
   .canais svg{width:20px;height:20px;stroke:var(--cocoa);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
   .canais b{display:block;font-weight:500;font-size:.98rem}
   .canais span{font-size:.78rem;color:var(--muted)}
-  .grato{position:relative;border-radius:6px;overflow:hidden;aspect-ratio:4/5;max-width:420px;justify-self:end;width:100%;
-    background:linear-gradient(160deg,var(--rose) 0%,var(--rose-deep) 55%,var(--cocoa) 100%);display:grid;place-items:center;text-align:center;color:#fff;padding:30px}
-  .grato::before{content:"";position:absolute;inset:16px;border:1px solid rgba(255,255,255,.45);border-radius:4px}
-  .grato .script{color:#fff;font-size:clamp(2.6rem,5vw,3.4rem);line-height:1.05;display:block}
-  .grato svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:1.4;margin:18px auto 0}
+  .form{background:var(--paper-2);border:1px solid var(--line);border-radius:6px;padding:clamp(26px,4vw,40px);box-shadow:0 30px 60px -40px rgba(107,78,74,.55)}
+  .form .script{font-size:clamp(2.2rem,4vw,2.8rem);line-height:1;display:block}
+  .form > p{color:var(--muted);font-size:.86rem;margin:8px 0 22px}
+  .fields{display:grid;gap:14px}
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field label{font-size:.78rem;font-weight:500;color:var(--cocoa);letter-spacing:.02em}
+  .field label small{font-weight:400;color:var(--muted)}
+  .field input,.field textarea{width:100%;font:inherit;font-size:.92rem;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:12px 14px;transition:border-color .2s, box-shadow .2s}
+  .field textarea{resize:vertical;min-height:110px}
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--rose-deep);box-shadow:0 0 0 3px rgba(176,123,120,.2)}
+  .field.invalid input,.field.invalid textarea{border-color:#c0504a;box-shadow:0 0 0 3px rgba(192,80,74,.15)}
+  .field .erro{font-size:.75rem;color:#b03f39}
+  .form .btn{width:100%;justify-content:center;margin-top:22px;padding:16px}
+  .form-erro{margin-top:14px;font-size:.82rem;color:#b03f39;text-align:center}
+  .form-note{font-size:.72rem;color:var(--muted);text-align:center;margin-top:12px}
+  .form.destaque{animation:destaque 1.6s ease}
+  @keyframes destaque{0%,100%{box-shadow:0 0 0 0 rgba(176,123,120,0)}30%{box-shadow:0 0 0 6px rgba(176,123,120,.45)}}
 
   /* rodapé */
   footer{background:var(--ink);color:rgba(255,255,255,.75);padding:40px 0 30px}
@@ -157,8 +169,9 @@ src="https://www.facebook.com/tr?id=4518843044999142&ev=PageView&noscript=1"></n
   .copy{border-top:1px solid rgba(255,255,255,.1);margin-top:28px;padding-top:20px;font-size:.72rem;text-align:center;color:rgba(255,255,255,.45)}
 
   /* whatsapp flutuante */
-  .zap{position:fixed;right:20px;bottom:20px;z-index:40;width:56px;height:56px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.45);transition:transform .2s}
+  .zap{position:fixed;right:20px;bottom:20px;z-index:40;width:56px;height:56px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.45);transition:transform .2s, opacity .3s}
   .zap:hover{transform:scale(1.08)}
+  .zap.hide{opacity:0;pointer-events:none;transform:scale(.6)}
   .zap svg{width:28px;height:28px;fill:#fff}
 
 
@@ -173,7 +186,6 @@ src="https://www.facebook.com/tr?id=4518843044999142&ev=PageView&noscript=1"></n
     .cards{max-width:520px;margin-inline:auto}
     .depo-grid{max-width:620px;margin-inline:auto}
     .contato-grid{grid-template-columns:1fr}
-    .grato{justify-self:start;aspect-ratio:16/10;max-width:none}
   }
   @media (max-width:860px){
     .burger{display:block}
@@ -335,12 +347,19 @@ src="https://www.facebook.com/tr?id=4518843044999142&ev=PageView&noscript=1"></n
             <div><b>dudabraga18@hotmail.com</b><span>Envie um e-mail</span></div></a></li>
         </ul>
       </div>
-      <div class="grato rev" aria-hidden="true">
-        <div>
-          <span class="script">Gratidão<br>por você aqui!</span>
-          <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+      <form class="form rev" id="form-orcamento" novalidate>
+        <span class="script">Solicite seu orçamento</span>
+        <p>Preencha os campos abaixo e a mensagem já vai pronta para o meu WhatsApp.</p>
+        <div class="fields">
+          <div class="field"><label for="f-nome">Seu nome</label><input id="f-nome" name="nome" required minlength="2" autocomplete="name" placeholder="Como posso te chamar?"></div>
+          <div class="field"><label for="f-local">Cidade / bairro do atendimento</label><input id="f-local" name="local" required minlength="3" placeholder="Ex.: Belo Horizonte – Savassi"></div>
+          <div class="field"><label for="f-data">Data <small>(opcional)</small></label><input id="f-data" name="data" type="date"></div>
+          <div class="field"><label for="f-desc">Conte o que você precisa</label><textarea id="f-desc" name="desc" required minlength="10" placeholder="Ex.: cobertura em Stories de um casamento, vídeo para a minha marca, apresentação de evento..."></textarea></div>
         </div>
-      </div>
+        <button class="btn" type="submit">Enviar pelo WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <p class="form-erro" id="form-erro" role="alert" hidden></p>
+        <p class="form-note">O WhatsApp abre com a mensagem pronta para você revisar e enviar.</p>
+      </form>
     </div>
   </section>
 </main>
@@ -367,12 +386,55 @@ src="https://www.facebook.com/tr?id=4518843044999142&ev=PageView&noscript=1"></n
 <script>
   // ===== CONFIGURAÇÃO =====
   const WHATSAPP = "5531994041797";
-  const MSG_ORCAMENTO = "Oi, Duda! Vi seu site e gostaria de solicitar um orçamento.";
+  const MSG_INICIO = "Oi, Duda! Vi seu site e gostaria de solicitar um orçamento.";
 
-  // ===== WhatsApp =====
-  const linkZap = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(MSG_ORCAMENTO);
-  document.querySelectorAll(".js-orcamento").forEach(a => { a.href = linkZap; a.target = "_blank"; a.rel = "noopener";
-    a.addEventListener("click", () => { if (window.fbq) fbq("track", "Contact"); }); });
+  // ===== botões de orçamento/WhatsApp levam ao formulário (o WhatsApp só abre por ele) =====
+  const form = document.getElementById("form-orcamento");
+  document.querySelectorAll(".js-orcamento").forEach(a => { a.href = "#form-orcamento";
+    a.addEventListener("click", e => {
+      e.preventDefault();
+      form.scrollIntoView({ behavior: "smooth", block: "center" });
+      form.classList.remove("destaque"); void form.offsetWidth; form.classList.add("destaque");
+      setTimeout(() => document.getElementById("f-nome").focus({ preventScroll: true }), 600);
+    }); });
+  const zap = document.querySelector(".zap");
+  new IntersectionObserver(([e]) => zap.classList.toggle("hide", e.isIntersecting), { threshold: .25 }).observe(form);
+
+  // ===== formulário -> mensagem pronta no WhatsApp + evento Lead no Pixel =====
+  const hoje = new Date(); hoje.setMinutes(hoje.getMinutes() - hoje.getTimezoneOffset());
+  document.getElementById("f-data").min = hoje.toISOString().slice(0, 10);
+  const ERROS = { nome: "Informe seu nome.", local: "Informe a cidade ou bairro do atendimento.",
+    data: "A data precisa ser a partir de hoje.", desc: "Conte um pouco do que você precisa (mín. 10 letras)." };
+  const marcar = el => {
+    const field = el.closest(".field");
+    let msg = field.querySelector(".erro");
+    const ok = el.required ? el.value.trim() !== "" && el.checkValidity() : el.checkValidity();
+    field.classList.toggle("invalid", !ok); el.setAttribute("aria-invalid", !ok);
+    if (!ok && !msg) { msg = document.createElement("span"); msg.className = "erro"; field.appendChild(msg); }
+    if (msg) msg.textContent = ok ? "" : ERROS[el.name];
+    return ok;
+  };
+  form.querySelectorAll("input, textarea").forEach(el => {
+    el.addEventListener("blur", () => marcar(el));
+    el.addEventListener("input", () => el.closest(".field").classList.contains("invalid") && marcar(el));
+  });
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const erroGeral = document.getElementById("form-erro");
+    const invalidos = [...form.querySelectorAll("input, textarea")].filter(el => !marcar(el));
+    if (invalidos.length) {
+      erroGeral.textContent = "Preencha os campos obrigatórios para continuar."; erroGeral.hidden = false;
+      invalidos[0].focus(); return;
+    }
+    erroGeral.hidden = true;
+    const g = id => document.getElementById(id).value.trim();
+    const campos = [["Nome", g("f-nome")], ["Cidade/bairro", g("f-local")],
+      ["Data", g("f-data").split("-").reverse().join("/")], ["O que preciso", g("f-desc")]]
+      .filter(([, v]) => v).map(([k, v]) => `*${k}:* ${v}`);
+    const msg = [MSG_INICIO, "", ...campos].join("\n");
+    if (window.fbq) fbq("track", "Lead");
+    window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+  });
 
   // ===== cabeçalho / menu =====
   const header = document.getElementById("topo"), menu = document.getElementById("menu"), burger = document.querySelector(".burger");
